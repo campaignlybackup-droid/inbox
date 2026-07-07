@@ -30,7 +30,7 @@ export class MessageController {
   async getMessages(req: Request, res: Response) {
     try {
       const { conversationId } = req.params;
-      const messages = await messageService.getConversationMessages(conversationId);
+      const messages = await messageService.getConversationMessages(conversationId as string);
       res.status(200).json(messages);
     } catch (error: any) {
       console.error('Error fetching messages:', error);

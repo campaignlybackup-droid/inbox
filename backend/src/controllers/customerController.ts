@@ -26,7 +26,7 @@ export class CustomerController {
   async getCustomer(req: Request, res: Response) {
     try {
       const { customerId } = req.params;
-      const customer = await customerService.getCustomerById(customerId);
+      const customer = await customerService.getCustomerById(customerId as string);
       res.status(200).json(customer);
     } catch (error: any) {
       console.error('Error fetching customer:', error);
